@@ -26,24 +26,23 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 backdrop-blur-sm font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 via-rose-50 to-amber-50 font-sans">
       {/* Glassmorphic Card */}
-      <div className="flex w-full max-w-4xl shadow-2xl rounded-3xl overflow-hidden bg-white/90 backdrop-blur-md border border-white/40">
-        
+      <div className="flex w-full max-w-4xl shadow-2xl rounded-3xl overflow-hidden bg-white/70 backdrop-blur-lg border border-pink-100">
+
         {/* Left Panel */}
-        <div className="w-1/2 bg-gradient-to-br from-blue-300 to-indigo-400 flex flex-col justify-center items-center text-white p-10">
+        <div className="w-1/2 bg-gradient-to-br from-pink-300 via-rose-300 to-amber-200 flex flex-col justify-center items-center text-white p-10">
           <div className="text-6xl mb-4">💸</div>
           <h2 className="text-3xl font-extrabold mb-2 text-white drop-shadow-md">
             Welcome to Expense Tracker
           </h2>
           <p className="text-white/90 text-center text-sm max-w-sm leading-relaxed">
-            Track your expenses, visualize your savings, and gain control of your
-            financial journey effortlessly.
+            Track your expenses, visualize savings, and take control of your financial journey.
           </p>
         </div>
 
         {/* Right Panel */}
-        <div className="w-1/2 bg-white p-10 flex flex-col justify-center">
+        <div className="w-1/2 bg-white/90 p-10 flex flex-col justify-center">
           <h2 className="text-2xl font-bold text-gray-800 mb-2">Sign In</h2>
           <p className="text-gray-500 mb-6">Welcome back! Please enter your details.</p>
 
@@ -59,7 +58,7 @@ export default function Login() {
                 onChange={handleChange}
                 placeholder="Enter your username"
                 required
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none"
+                className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-300 outline-none bg-pink-50/50"
               />
             </div>
 
@@ -74,7 +73,7 @@ export default function Login() {
                 onChange={handleChange}
                 placeholder="Enter your password"
                 required
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none"
+                className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-300 outline-none bg-pink-50/50"
               />
             </div>
 
@@ -86,7 +85,7 @@ export default function Login() {
 
             <button
               type="submit"
-              className="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-2 rounded-lg transition-all shadow-md"
+              className="w-full bg-pink-400 hover:bg-pink-500 text-white font-semibold py-2 rounded-lg transition-all shadow-md"
             >
               Sign In
             </button>
@@ -95,7 +94,7 @@ export default function Login() {
               Don’t have an account?{" "}
               <Link
                 to="/signup"
-                className="text-indigo-600 font-semibold hover:underline"
+                className="text-pink-500 font-semibold hover:underline"
               >
                 Sign Up
               </Link>

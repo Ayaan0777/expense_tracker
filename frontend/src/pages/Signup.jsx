@@ -1,17 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const API_BASE = "http://127.0.0.1:8000";
 
 export default function Signup() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
+  const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,95 +15,105 @@ export default function Signup() {
 
   const handleSignup = async (e) => {
     e.preventDefault();
-    if (form.password !== form.confirmPassword) {
-      alert("⚠️ Passwords do not match!");
-      return;
-    }
-
+    setError("");
     try {
-      await axios.post(
-        `${API_BASE}/signup`,
-        new URLSearchParams({
-          username: form.username,
-          email: form.email,
-          password: form.password,
-        })
-      );
-      alert("✅ Account created successfully!");
+      await axios.post(`${API_BASE}/signup`, form);
       navigate("/login");
     } catch (err) {
-      alert("❌ Signup failed: " + (err.response?.data?.detail || "Unknown error"));
+      setError("Signup failed. Try again with different credentials.");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-700 relative overflow-hidden">
-      {/* Colorful Background Blurs */}
-      <div className="absolute w-[500px] h-[500px] bg-pink-500 rounded-full blur-3xl opacity-40 top-[-100px] left-[-100px]" />
-      <div className="absolute w-[400px] h-[400px] bg-blue-400 rounded-full blur-3xl opacity-40 bottom-[-120px] right-[-100px]" />
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 via-rose-50 to-amber-50 font-sans">
+      <div className="flex w-full max-w-4xl shadow-2xl rounded-3xl overflow-hidden bg-white/70 backdrop-blur-lg border border-pink-100">
 
-      {/* 3D Glass Card */}
-      <div className="relative w-full max-w-md bg-white/20 backdrop-blur-lg border border-white/30 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.2)] transform transition duration-500 hover:scale-[1.03] hover:shadow-[0_10px_40px_rgba(0,0,0,0.4)] p-8">
-        <div className="text-center mb-6">
-          <div className="text-5xl mb-2 drop-shadow-lg">🚀</div>
-          <h2 className="text-3xl font-extrabold text-white drop-shadow-lg">
-            Create Account
+        {/* Left Panel */}
+        <div className="w-1/2 bg-gradient-to-br from-pink-300 via-rose-300 to-amber-200 flex flex-col justify-center items-center text-white p-10">
+          <div className="text-6xl mb-4">🪙</div>
+          <h2 className="text-3xl font-extrabold mb-2 text-white drop-shadow-md">
+            Join Expense Tracker
           </h2>
-          <p className="text-white/80 text-sm mt-2">Join and track your expenses</p>
+          <p className="text-white/90 text-center text-sm max-w-sm leading-relaxed">
+            Start tracking your expenses and make every rupee count — create your free account now.
+          </p>
         </div>
 
-        <form onSubmit={handleSignup} className="space-y-4">
-          <input
-            type="text"
-            name="username"
-            placeholder="Username"
-            value={form.username}
-            onChange={handleChange}
-            required
-            className="w-full p-3 rounded-md bg-white/80 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-cyan-400 outline-none"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            className="w-full p-3 rounded-md bg-white/80 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-cyan-400 outline-none"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={handleChange}
-            required
-            className="w-full p-3 rounded-md bg-white/80 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-cyan-400 outline-none"
-          />
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Confirm Password"
-            value={form.confirmPassword}
-            onChange={handleChange}
-            required
-            className="w-full p-3 rounded-md bg-white/80 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-cyan-400 outline-none"
-          />
+        {/* Right Panel */}
+        <div className="w-1/2 bg-white/90 p-10 flex flex-col justify-center">
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">Sign Up</h2>
+          <p className="text-gray-500 mb-6">Create a new account below.</p>
 
-          <button
-            type="submit"
-            className="w-full py-3 rounded-md bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-white font-bold tracking-wide shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
-          >
-            SIGN UP
-          </button>
+          <form onSubmit={handleSignup} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-gray-600 mb-1">
+                Username
+              </label>
+              <input
+                type="text"
+                name="username"
+                value={form.username}
+                onChange={handleChange}
+                placeholder="Enter username"
+                required
+                className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-300 outline-none bg-pink-50/50"
+              />
+            </div>
 
-          <p className="text-center text-white/90 mt-4 text-sm">
-            Already have an account?{" "}
-            <Link to="/login" className="text-yellow-300 hover:underline font-semibold">
-              Login
-            </Link>
-          </p>
-        </form>
+            <div>
+              <label className="block text-sm font-medium text-gray-600 mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="Enter email"
+                required
+                className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-300 outline-none bg-pink-50/50"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-600 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                placeholder="Enter password"
+                required
+                className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-300 outline-none bg-pink-50/50"
+              />
+            </div>
+
+            {error && (
+              <p className="text-red-500 bg-red-50 p-2 rounded text-sm text-center">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full bg-pink-400 hover:bg-pink-500 text-white font-semibold py-2 rounded-lg transition-all shadow-md"
+            >
+              Create Account
+            </button>
+
+            <p className="text-center text-sm text-gray-600 mt-4">
+              Already have an account?{" "}
+              <Link
+                to="/login"
+                className="text-pink-500 font-semibold hover:underline"
+              >
+                Sign In
+              </Link>
+            </p>
+          </form>
+        </div>
       </div>
     </div>
   );
